@@ -278,3 +278,13 @@
   .cm-num { font-size: 20px; }
   .fi-row { grid-template-columns: 90px 1fr 36px; }
 }
+/* small additions */
+.text-safe { color: var(--success); }
+.text-warn { color: var(--warning); }
+.history-msg { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.history-preview { color: var(--on-surface); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 420px; display: block; }
+.history-id { display: block; }
+.filter-chip { cursor: pointer; font: inherit; }
+.filter-chip:hover { color: var(--on-surface); border-color: var(--outline); }
+.scanner-form .textarea::placeholder { color: rgba(146,151,161,0.55); }
+@media (max-width: 900px) { .history-preview { max-width: 220px; } }

@@ -1,6 +1,7 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BrandMark, Icon } from '../components/Icons'
+import { Icon } from '../components/Icons'
+import { Navbar } from '../components/Navbar'
+import { Footer } from '../components/Footer'
 import '../styles/landing.css'
 
 function ShieldVisual() {
@@ -41,40 +42,9 @@ function ShieldVisual() {
 }
 
 export default function Landing() {
-  const [menuOpen, setMenuOpen] = useState(false)
   return (
     <div className="landing">
-      <header className="l-header">
-        <div className="l-header-inner">
-          <a href="#top" className="l-brand">
-            <BrandMark />
-            <span className="l-brand-name">PhishGuard</span>
-          </a>
-          <nav className="l-nav" aria-label="Main navigation">
-            <a href="#features">Features</a>
-            <a href="#how-it-works">How It Works</a>
-            <a href="#technology">Technology</a>
-            <Link to="/app/project">About</Link>
-          </nav>
-          <div className="l-header-actions">
-            <Link to="/app" className="l-signin">Sign In</Link>
-            <Link to="/app/scanner" className="btn btn-primary">Get Started</Link>
-            <button type="button" className="l-mobile-toggle" aria-label="Toggle navigation" onClick={() => setMenuOpen(v => !v)}>
-              <Icon name="menu" size={20} />
-            </button>
-          </div>
-        </div>
-        <div className={`l-mobile-menu ${menuOpen ? 'open' : ''}`}>
-          <a href="#features" onClick={() => setMenuOpen(false)}>Features</a>
-          <a href="#how-it-works" onClick={() => setMenuOpen(false)}>How It Works</a>
-          <a href="#technology" onClick={() => setMenuOpen(false)}>Technology</a>
-          <Link to="/app/project" onClick={() => setMenuOpen(false)}>About</Link>
-          <div className="l-mobile-row">
-            <Link to="/app" className="l-signin">Sign In</Link>
-            <Link to="/app/scanner" className="btn btn-primary btn-sm">Get Started</Link>
-          </div>
-        </div>
-      </header>
+      <Navbar variant="public" />
 
       <main id="top" className="l-main">
         <section>
@@ -243,27 +213,7 @@ export default function Landing() {
         </section>
       </main>
 
-      <footer className="l-footer">
-        <div className="l-footer-inner">
-          <div className="footer-brand">
-            <div className="footer-brand-row"><BrandMark /><span className="footer-brand-name">PhishGuard</span></div>
-            <p className="footer-desc">AI-powered phishing email and scam message detection built with interpretable NLP and machine learning.</p>
-          </div>
-          <div className="footer-col">
-            <span className="footer-col-title">Navigation</span>
-            <a href="#features">Features</a>
-            <a href="#how-it-works">How It Works</a>
-            <Link to="/app/project">About Project</Link>
-            <a href="#technology">Technology Stack</a>
-          </div>
-          <div className="footer-col">
-            <span className="footer-col-title">Team Members</span>
-            <span className="person">Muhammad Abdullah Noor</span>
-            <span className="person">Mehrab Fiaz</span>
-            <Link to="/app" className="footer-link-primary">Open /app Command Center →</Link>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   )
 }
