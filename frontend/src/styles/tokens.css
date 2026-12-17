@@ -1,39 +1,59 @@
 /* ============================================================
    PhishGuard Design Tokens
    Obsidian / Graphite / Acid Lime — a precision security brand.
+   Dark is the default; [data-theme='light'] re-tunes the palette.
+   Translucent layers read from the *-rgb channels below, so a
+   single override re-tints every glow, line and tint.
    ============================================================ */
 
 :root {
   /* Surfaces */
   --bg: #111318;
+  --bg-deep: #0d0f13;
   --surface: #1c2028;
   --surface-2: #242934;
   --surface-3: #2b3140;
+  --surface-hover: #3a4152;
 
   /* Brand */
   --accent: #c8f169;
   --accent-strong: #d7ff7e;
-  --accent-dim: rgba(200, 241, 105, 0.12);
-  --accent-line: rgba(200, 241, 105, 0.35);
+  --accent-ink: #c8f169;
+  --on-accent: #14170d;
+  --accent-dim: rgba(var(--accent-rgb), 0.12);
+  --accent-line: rgba(var(--accent-rgb), 0.35);
 
   /* Type */
   --ivory: #e9e8e2;
-  --ivory-soft: rgba(233, 232, 226, 0.72);
+  --ivory-soft: rgba(var(--ivory-rgb), 0.72);
   --muted: #9297a1;
-  --muted-dim: rgba(146, 151, 161, 0.62);
+  --muted-dim: rgba(var(--muted-rgb), 0.62);
 
   /* Signal */
   --danger: #f07878;
-  --danger-dim: rgba(240, 120, 120, 0.12);
+  --danger-dim: rgba(var(--danger-rgb), 0.12);
   --warning: #e9b86e;
-  --warning-dim: rgba(233, 184, 110, 0.12);
+  --warning-dim: rgba(var(--warning-rgb), 0.12);
   --success: #93d9a4;
-  --success-dim: rgba(147, 217, 164, 0.12);
+  --success-dim: rgba(var(--success-rgb), 0.12);
 
   /* Lines */
-  --line: rgba(233, 232, 226, 0.08);
-  --line-strong: rgba(233, 232, 226, 0.16);
-  --line-accent: rgba(200, 241, 105, 0.28);
+  --line: rgba(var(--ivory-rgb), 0.08);
+  --line-strong: rgba(var(--ivory-rgb), 0.16);
+  --line-accent: rgba(var(--accent-rgb), 0.28);
+
+  /* RGB channels — swap these to re-tint every translucent layer */
+  --bg-rgb: 17, 19, 24;
+  --surface-rgb: 28, 32, 40;
+  --ivory-rgb: 233, 232, 226;
+  --accent-rgb: 200, 241, 105;
+  --muted-rgb: 146, 151, 161;
+  --danger-rgb: 240, 120, 120;
+  --warning-rgb: 233, 184, 110;
+  --success-rgb: 147, 217, 164;
+
+  /* Elevation */
+  --shadow-window: 0 40px 90px -50px rgba(0, 0, 0, 0.9);
 
   /* Typography */
   --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -50,5 +70,51 @@
   --speed: 180ms;
 
   /* Texture */
-  --grid-line: rgba(233, 232, 226, 0.045);
+  --grid-line: rgba(var(--ivory-rgb), 0.045);
+}
+
+/* ============================================================
+   Light theme — same system, inverted surfaces, ink-lime accents.
+   ============================================================ */
+
+[data-theme='light'] {
+  /* Surfaces */
+  --bg: #f6f6f2;
+  --bg-deep: #eaeae2;
+  --surface: #ffffff;
+  --surface-2: #f2f2ec;
+  --surface-3: #e2e2da;
+  --surface-hover: #c9c9c0;
+
+  /* Brand — lime fills stay lime; lime *type* goes ink-dark */
+  --accent-ink: #46740a;
+
+  /* Type */
+  --ivory: #16181d;
+  --muted: #5b606b;
+  --muted-dim: rgba(var(--muted-rgb), 0.95);
+
+  /* Signal */
+  --danger: #c63434;
+  --warning: #8a5a09;
+  --success: #1e7a41;
+
+  /* Lines */
+  --line: rgba(var(--ivory-rgb), 0.12);
+  --line-strong: rgba(var(--ivory-rgb), 0.2);
+  --line-accent: rgba(var(--accent-rgb), 0.42);
+  --grid-line: rgba(var(--ivory-rgb), 0.06);
+
+  /* RGB channels */
+  --bg-rgb: 246, 246, 242;
+  --surface-rgb: 255, 255, 255;
+  --ivory-rgb: 22, 24, 29;
+  --accent-rgb: 123, 166, 31;
+  --muted-rgb: 91, 96, 107;
+  --danger-rgb: 198, 52, 52;
+  --warning-rgb: 138, 90, 9;
+  --success-rgb: 30, 122, 65;
+
+  /* Elevation */
+  --shadow-window: 0 30px 70px -45px rgba(22, 24, 29, 0.4);
 }

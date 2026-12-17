@@ -1,6 +1,7 @@
 import { NavLink, Outlet, Link } from 'react-router-dom'
 import Icon from '../components/Icons'
 import { ShieldMark } from '../components/Logo'
+import ThemeToggle from '../components/ThemeToggle'
 import { useHealth } from '../lib/hooks'
 
 const NAV = [
@@ -19,7 +20,7 @@ export default function AppLayout() {
     <div className="app">
       <aside className="sidebar">
         <div className="sb-brand">
-          <span style={{ color: 'var(--accent)', display: 'grid', placeItems: 'center' }}>
+          <span style={{ color: 'var(--accent-ink)', display: 'grid', placeItems: 'center' }}>
             <ShieldMark size={24} />
           </span>
           <span className="sb-word">
@@ -48,6 +49,7 @@ export default function AppLayout() {
             <span className={`dot ${online ? 'dot-live' : 'dot-off'}`} />
             {online ? 'API CONNECTED' : 'API OFFLINE'}
           </span>
+          <ThemeToggle className="theme-toggle-sb" />
           <Link to="/" className="sb-back">
             <Icon name="arrowRight" style={{ transform: 'rotate(180deg)' }} />
             Back to website

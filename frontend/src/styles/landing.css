@@ -13,7 +13,7 @@
   position: sticky;
   top: 0;
   z-index: 60;
-  background: rgba(17, 19, 24, 0.6);
+  background: rgba(var(--bg-rgb), 0.6);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid transparent;
@@ -21,7 +21,7 @@
 }
 
 .nav-scrolled {
-  background: rgba(17, 19, 24, 0.86);
+  background: rgba(var(--bg-rgb), 0.86);
   border-bottom-color: var(--line);
 }
 
@@ -45,7 +45,7 @@
 }
 
 .logo-mark {
-  color: var(--accent);
+  color: var(--accent-ink);
   display: grid;
   place-items: center;
 }
@@ -130,10 +130,6 @@
   align-items: center;
 }
 
-.hero-chip {
-  margin-bottom: 30px;
-}
-
 .hero-title {
   font-size: clamp(56px, 8.4vw, 118px);
   font-weight: 800;
@@ -144,7 +140,7 @@
 }
 
 .hero-title-accent {
-  color: var(--accent);
+  color: var(--accent-ink);
   position: relative;
 }
 
@@ -230,7 +226,7 @@
 /* ---------- Product preview ---------- */
 
 .preview-section {
-  background: linear-gradient(180deg, var(--bg), #0d0f13 60%, var(--bg));
+  background: linear-gradient(180deg, var(--bg), var(--bg-deep) 60%, var(--bg));
 }
 
 .preview-head {
@@ -247,7 +243,7 @@
   border-radius: 14px;
   background: var(--surface);
   overflow: hidden;
-  box-shadow: 0 40px 90px -50px rgba(0, 0, 0, 0.9);
+  box-shadow: var(--shadow-window);
 }
 
 .pw-bar {
@@ -256,7 +252,7 @@
   gap: 18px;
   padding: 13px 18px;
   border-bottom: 1px solid var(--line);
-  background: rgba(17, 19, 24, 0.6);
+  background: rgba(var(--bg-rgb), 0.6);
 }
 
 .pw-dots {
@@ -313,7 +309,7 @@
 .pw-mode.on {
   background: var(--accent);
   border-color: var(--accent);
-  color: #14170d;
+  color: var(--on-accent);
   font-weight: 600;
 }
 
@@ -448,7 +444,7 @@
 
 .problem-n {
   font-size: 12px;
-  color: var(--accent);
+  color: var(--accent-ink);
   padding-top: 4px;
 }
 
@@ -479,7 +475,7 @@
 /* ---------- How it works ---------- */
 
 .how-section {
-  background: #0d0f13;
+  background: var(--bg-deep);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -508,7 +504,7 @@
 .how-n {
   font-size: 11px;
   letter-spacing: 0.16em;
-  color: var(--accent);
+  color: var(--accent-ink);
   margin-bottom: 16px;
 }
 
@@ -521,7 +517,7 @@
   position: relative;
   z-index: 1;
   margin-bottom: 24px;
-  box-shadow: 0 0 0 5px rgba(200, 241, 105, 0.08);
+  box-shadow: 0 0 0 5px rgba(var(--accent-rgb), 0.08);
 }
 
 .how-step h3 {
@@ -565,7 +561,7 @@
 
 .feature-lg {
   grid-row: span 1;
-  background: linear-gradient(160deg, rgba(200, 241, 105, 0.05), transparent 45%), var(--surface);
+  background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.05), transparent 45%), var(--surface);
 }
 
 .feature-wide {
@@ -583,7 +579,7 @@
   height: 44px;
   border-radius: 10px;
   background: var(--accent-dim);
-  color: var(--accent);
+  color: var(--accent-ink);
   border: 1px solid var(--line-accent);
   margin-bottom: 20px;
 }
@@ -661,17 +657,17 @@
 
 .feature-chips li:hover {
   border-color: var(--accent-line);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .feature-chips li svg {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* ---------- Machine learning ---------- */
 
 .ml-section {
-  background: #0d0f13;
+  background: var(--bg-deep);
   border-top: 1px solid var(--line);
 }
 
@@ -695,7 +691,7 @@
   top: 22px;
   right: 24px;
   font-size: 12px;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .ml-algo h4 {
@@ -736,7 +732,7 @@
   border: 1px solid var(--line-strong);
   padding: 8px 14px;
   border-radius: 6px;
-  color: var(--accent);
+  color: var(--accent-ink);
   font-size: 12px;
 }
 
@@ -806,7 +802,7 @@
 
 .ml-bar-row.is-best .ml-bar-track i {
   background: linear-gradient(90deg, var(--accent), var(--accent-strong));
-  box-shadow: 0 0 12px -2px rgba(200, 241, 105, 0.6);
+  box-shadow: 0 0 12px -2px rgba(var(--accent-rgb), 0.6);
 }
 
 .ml-bar-val {
@@ -816,7 +812,7 @@
 }
 
 .ml-bar-row.is-best .ml-bar-val {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .ml-bar-caption {
@@ -849,7 +845,7 @@
   background: var(--accent);
   border-radius: 18px;
   padding: clamp(48px, 7vw, 92px) clamp(32px, 6vw, 80px);
-  color: #14170d;
+  color: var(--on-accent);
 }
 
 .cta-grid {
@@ -900,7 +896,7 @@
 .footer {
   border-top: 1px solid var(--line);
   padding: 72px 0 34px;
-  background: #0d0f13;
+  background: var(--bg-deep);
 }
 
 .footer-top {
@@ -946,7 +942,7 @@
 }
 
 .footer-col a:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .footer-bottom {
@@ -965,7 +961,7 @@
 }
 
 .footer-bottom-mid {
-  color: var(--accent) !important;
+  color: var(--accent-ink) !important;
 }
 
 /* ---------- Landing responsive ---------- */

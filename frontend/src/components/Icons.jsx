@@ -124,6 +124,13 @@ const PATHS = {
       <path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4" />
     </>
   ),
+  sun: (
+    <>
+      <circle cx="12" cy="12" r="4.2" />
+      <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6" />
+    </>
+  ),
+  moon: <path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.7 8.7 0 1 0 10.8 10.8Z" />,
 }
 
 export default function Icon({ name, size = 18, className = '', ...rest }) {

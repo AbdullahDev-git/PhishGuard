@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Logo from '../components/Logo'
 import Icon from '../components/Icons'
+import ThemeToggle from '../components/ThemeToggle'
 import ShieldVisual from '../components/ShieldVisual'
 import Reveal from '../components/Reveal'
 import { Problem, HowItWorks, Features, MachineLearning, FinalCTA, Footer } from './Sections'
@@ -29,6 +30,7 @@ function Navbar() {
         </nav>
 
         <div className="nav-actions">
+          <ThemeToggle />
           <Link className="nav-signin" to="/app">
             Dashboard
           </Link>
@@ -49,11 +51,6 @@ function Hero() {
       <div className="noise" />
       <div className="container hero-inner">
         <div className="hero-copy">
-          <span className="chip chip-lime hero-chip">
-            <span className="dot dot-live" />
-            AI-Powered Message Security
-          </span>
-
           <h1 className="hero-title">
             DON&rsquo;T TRUST.
             <br />

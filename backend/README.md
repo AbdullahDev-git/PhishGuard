@@ -378,6 +378,11 @@ The repository also contains a complete two-part web interface in `frontend/`:
 Design: Obsidian `#111318` / Graphite `#1C2028` / Acid Lime `#C8F169`,
 Inter + JetBrains Mono, custom CSS design system — no UI or chart frameworks.
 
+Both surfaces include a **dark / light theme toggle** (landing navbar and app
+sidebar). The palette is token-driven, the choice is stored in `localStorage`,
+and a pre-paint script in `index.html` applies it before React boots, so there
+is no flash of the wrong theme.
+
 ```powershell
 # Terminal 1 — backend (from backend/)
 python -m uvicorn main:app --reload

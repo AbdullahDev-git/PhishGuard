@@ -97,3 +97,54 @@ export function timeAgo(iso) {
   const d = Math.floor(h / 24)
   return `${d}d ago`
 }
+
+/* ------------------------------------------------------------
+   Theme — dark is the default; the choice persists in
+   localStorage and is applied to <html data-theme> by the
+   anti-flash script in index.html before React boots.
+   ------------------------------------------------------------ */
+
+const THEME_KEY = 'phishguard.theme'
+const themeListeners = new Set()
+
+function readTheme() {
+  const attr = document.documentElement.dataset.theme
+  if (attr === 'light' || attr === 'dark') return attr
+  try {
+    const stored = localStorage.getItem(THEME_KEY)
+    if (stored === 'light' || stored === 'dark') return stored
+  } catch {
+    /* storage unavailable — stay on default */
+  }
+  return 'dark'
+}
+
+let themeState = typeof document === 'undefined' ? 'dark' : readTheme()
+
+function commitTheme(next) {
+  if (next !== 'light' && next !== 'dark') return
+  themeState = next
+  document.documentElement.dataset.theme = next
+  const meta = document.querySelector('meta[name="theme-color"]')
+  if (meta) meta.setAttribute('content', next === 'light' ? '#f6f6f2' : '#111318')
+  try {
+    localStorage.setItem(THEME_KEY, next)
+  } catch {
+    /* ignore */
+  }
+  themeListeners.forEach((fn) => fn(next))
+}
+
+export function useTheme() {
+  const [theme, setTheme] = useState(themeState)
+
+  useEffect(() => {
+    themeListeners.add(setTheme)
+    setTheme(themeState)
+    return () => themeListeners.delete(setTheme)
+  }, [])
+
+  const toggle = () => commitTheme(themeState === 'light' ? 'dark' : 'light')
+
+  return { theme, toggle }
+}

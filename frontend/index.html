@@ -7,6 +7,27 @@
     <meta name="description" content="PhishGuard — AI-powered phishing email and scam message detection. Don't trust. Verify." />
     <meta name="theme-color" content="#111318" />
     <title>PhishGuard — Don't Trust. Verify.</title>
+    <script>
+      /* Set the theme before first paint so the UI never flashes the
+         wrong palette. ?theme=light|dark pins it (used by render tests). */
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search)
+          var pinned = params.get('theme')
+          var theme =
+            pinned === 'light' || pinned === 'dark'
+              ? pinned
+              : localStorage.getItem('phishguard.theme')
+          if (theme !== 'light' && theme !== 'dark') theme = 'dark'
+          document.documentElement.dataset.theme = theme
+          if (pinned) localStorage.setItem('phishguard.theme', theme)
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f6f2' : '#111318')
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      })()
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

@@ -28,7 +28,7 @@ body {
 
 ::selection {
   background: var(--accent);
-  color: #111318;
+  color: var(--on-accent);
 }
 
 a {
@@ -61,7 +61,7 @@ svg {
   border: 2px solid var(--bg);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3a4152;
+  background: var(--surface-hover);
 }
 
 /* ---------- Typography primitives ---------- */
@@ -72,7 +72,7 @@ svg {
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .eyebrow-dim {
@@ -106,7 +106,7 @@ svg {
 }
 
 .accent-text {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* ---------- Layout ---------- */
@@ -144,14 +144,14 @@ svg {
 
 .btn-lime {
   background: var(--accent);
-  color: #14170d;
-  box-shadow: 0 0 0 0 rgba(200, 241, 105, 0);
+  color: var(--on-accent);
+  box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0);
 }
 
 .btn-lime:hover {
   background: var(--accent-strong);
   transform: translateY(-1px);
-  box-shadow: 0 8px 28px -10px rgba(200, 241, 105, 0.55);
+  box-shadow: 0 8px 28px -10px rgba(var(--accent-rgb), 0.55);
 }
 
 .btn-lime:active {
@@ -168,13 +168,13 @@ svg {
 .btn-ghost {
   border-color: var(--line-strong);
   color: var(--ivory);
-  background: rgba(233, 232, 226, 0.02);
+  background: rgba(var(--ivory-rgb), 0.02);
 }
 
 .btn-ghost:hover {
   border-color: var(--accent-line);
   background: var(--accent-dim);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .btn-sm {
@@ -193,6 +193,38 @@ svg {
   background: var(--danger-dim);
 }
 
+/* ---------- Theme switch ---------- */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: color var(--speed) var(--ease), border-color var(--speed) var(--ease),
+    background var(--speed) var(--ease);
+}
+
+.theme-toggle:hover {
+  color: var(--accent-ink);
+  border-color: var(--accent-line);
+  background: var(--accent-dim);
+}
+
+.theme-toggle svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
 /* ---------- Chips & pills ---------- */
 
 .chip {
@@ -208,12 +240,12 @@ svg {
   border-radius: 100px;
   border: 1px solid var(--line-strong);
   color: var(--muted);
-  background: rgba(233, 232, 226, 0.03);
+  background: rgba(var(--ivory-rgb), 0.03);
 }
 
 .chip-lime {
   border-color: var(--line-accent);
-  color: var(--accent);
+  color: var(--accent-ink);
   background: var(--accent-dim);
 }
 
@@ -227,7 +259,7 @@ svg {
 
 .dot-live {
   background: var(--accent);
-  box-shadow: 0 0 0 0 rgba(200, 241, 105, 0.6);
+  box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.6);
   animation: pulse 2.4s infinite;
 }
 
@@ -237,13 +269,13 @@ svg {
 
 @keyframes pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(200, 241, 105, 0.5);
+    box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.5);
   }
   70% {
-    box-shadow: 0 0 0 7px rgba(200, 241, 105, 0);
+    box-shadow: 0 0 0 7px rgba(var(--accent-rgb), 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(200, 241, 105, 0);
+    box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0);
   }
 }
 
@@ -321,13 +353,13 @@ svg {
 
 .input::placeholder,
 .textarea::placeholder {
-  color: rgba(146, 151, 161, 0.55);
+  color: rgba(var(--muted-rgb), 0.55);
 }
 
 .input:focus,
 .textarea:focus {
   border-color: var(--accent-line);
-  box-shadow: 0 0 0 3px rgba(200, 241, 105, 0.1);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.1);
 }
 
 .textarea {
@@ -368,15 +400,15 @@ svg {
 }
 
 .data-table tbody tr:hover {
-  background: rgba(233, 232, 226, 0.025);
+  background: rgba(var(--ivory-rgb), 0.025);
 }
 
 /* ---------- Text highlight (suspicious phrases) ---------- */
 
 mark.hl {
-  background: rgba(240, 120, 120, 0.16);
+  background: rgba(var(--danger-rgb), 0.16);
   color: var(--danger);
-  border-bottom: 1px solid rgba(240, 120, 120, 0.5);
+  border-bottom: 1px solid rgba(var(--danger-rgb), 0.5);
   padding: 1px 2px;
   border-radius: 3px;
   font-weight: 500;
@@ -401,7 +433,7 @@ mark.hl {
   place-items: center;
   border: 1px solid var(--line-strong);
   border-radius: 14px;
-  color: var(--accent);
+  color: var(--accent-ink);
   background: var(--accent-dim);
 }
 
@@ -462,6 +494,20 @@ mark.hl {
    ============================================================ */
 
 .shield-visual {
+  /* The instrument panel stays obsidian in both themes: re-pin the
+     dark palette locally so its strokes, glow and readout never flip. */
+  --bg-rgb: 17, 19, 24;
+  --surface-rgb: 28, 32, 40;
+  --ivory-rgb: 233, 232, 226;
+  --accent-rgb: 200, 241, 105;
+  --muted-rgb: 146, 151, 161;
+  --danger-rgb: 240, 120, 120;
+  --warning-rgb: 233, 184, 110;
+  --success-rgb: 147, 217, 164;
+  --accent-ink: #c8f169;
+  --danger: #f07878;
+  --warning: #e9b86e;
+  --success: #93d9a4;
   position: relative;
   width: 100%;
   aspect-ratio: 400 / 440;
@@ -469,15 +515,15 @@ mark.hl {
   margin: 0 auto;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: linear-gradient(180deg, rgba(28, 32, 40, 0.9), rgba(17, 19, 24, 0.95));
+  background: linear-gradient(180deg, rgba(var(--surface-rgb), 0.9), rgba(var(--bg-rgb), 0.95));
   overflow: hidden;
 }
 
 .sv-grid {
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(rgba(233, 232, 226, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(233, 232, 226, 0.05) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(var(--ivory-rgb), 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--ivory-rgb), 0.05) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
@@ -488,7 +534,7 @@ mark.hl {
   width: 62%;
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(200, 241, 105, 0.14), transparent 65%);
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.14), transparent 65%);
   pointer-events: none;
 }
 
@@ -500,21 +546,21 @@ mark.hl {
 }
 
 .sv-bracket {
-  stroke: rgba(233, 232, 226, 0.28);
+  stroke: rgba(var(--ivory-rgb), 0.28);
   stroke-width: 1.5;
 }
 
 .sv-shield-outer {
-  stroke: rgba(233, 232, 226, 0.24);
+  stroke: rgba(var(--ivory-rgb), 0.24);
   stroke-width: 1.6;
-  fill: rgba(28, 32, 40, 0.55);
+  fill: rgba(var(--surface-rgb), 0.55);
 }
 
 .sv-shield-inner {
-  stroke: rgba(200, 241, 105, 0.5);
+  stroke: rgba(var(--accent-rgb), 0.5);
   stroke-width: 1.4;
   stroke-dasharray: 6 7;
-  fill: rgba(200, 241, 105, 0.03);
+  fill: rgba(var(--accent-rgb), 0.03);
 }
 
 .sv-signal circle {
@@ -571,7 +617,7 @@ mark.hl {
 }
 
 .sv-core .sv-ring {
-  stroke: rgba(200, 241, 105, 0.55);
+  stroke: rgba(var(--accent-rgb), 0.55);
   stroke-width: 1.6;
   stroke-dasharray: 10 8;
   transform-box: fill-box;
@@ -587,7 +633,7 @@ mark.hl {
 }
 
 .sv-tick {
-  stroke: rgba(233, 232, 226, 0.3);
+  stroke: rgba(var(--ivory-rgb), 0.3);
   stroke-width: 1.4;
 }
 
@@ -622,7 +668,7 @@ mark.hl {
   top: 0;
   height: 2px;
   background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  box-shadow: 0 0 18px 2px rgba(200, 241, 105, 0.55);
+  box-shadow: 0 0 18px 2px rgba(var(--accent-rgb), 0.55);
   opacity: 0;
   animation: sv-beam-idle 5.5s var(--ease) infinite;
 }
