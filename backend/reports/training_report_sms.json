@@ -1,0 +1,259 @@
+{
+  "generated_at": "2026-12-17T05:34:55.910447+00:00",
+  "modality": "sms",
+  "dataset": "clean_sms.csv",
+  "records": 5158,
+  "class_distribution": {
+    "ham": 4516,
+    "spam": 642
+  },
+  "split": {
+    "test_size": 0.2,
+    "random_seed": 42,
+    "stratified": true,
+    "train": 4126,
+    "test": 1032
+  },
+  "vectorizer": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "max_features": 30000,
+    "min_df": 2,
+    "sublinear_tf": true,
+    "lowercase": true
+  },
+  "candidates": {
+    "MultinomialNB": {
+      "hyperparameters": {
+        "alpha": 1.0,
+        "class_weighting": "balanced sample weights"
+      },
+      "metrics": {
+        "accuracy": 0.9661,
+        "precision_positive": 0.8,
+        "recall_positive": 0.9688,
+        "f1_positive": 0.8763,
+        "precision_macro": 0.8977,
+        "recall_macro": 0.9672,
+        "f1_macro": 0.9283,
+        "classification_report": {
+          "ham": {
+            "precision": 0.9954389965792474,
+            "recall": 0.9657079646017699,
+            "f1-score": 0.9803481190342505,
+            "support": 904.0
+          },
+          "spam": {
+            "precision": 0.8,
+            "recall": 0.96875,
+            "f1-score": 0.8763250883392226,
+            "support": 128.0
+          },
+          "accuracy": 0.9660852713178295,
+          "macro avg": {
+            "precision": 0.8977194982896237,
+            "recall": 0.9672289823008849,
+            "f1-score": 0.9283366036867365,
+            "support": 1032.0
+          },
+          "weighted avg": {
+            "precision": 0.9711985008794958,
+            "recall": 0.9660852713178295,
+            "f1-score": 0.9674460377077354,
+            "support": 1032.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            873,
+            31
+          ],
+          [
+            4,
+            124
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "ham",
+          "spam"
+        ],
+        "roc_auc": 0.9908
+      }
+    },
+    "LogisticRegression": {
+      "hyperparameters": {
+        "max_iter": 1000,
+        "solver": "liblinear",
+        "class_weight": "balanced",
+        "random_state": 42
+      },
+      "metrics": {
+        "accuracy": 0.9777,
+        "precision_positive": 0.8832,
+        "recall_positive": 0.9453,
+        "f1_positive": 0.9132,
+        "precision_macro": 0.9377,
+        "recall_macro": 0.9638,
+        "f1_macro": 0.9502,
+        "classification_report": {
+          "ham": {
+            "precision": 0.9921787709497206,
+            "recall": 0.9823008849557522,
+            "f1-score": 0.9872151195108394,
+            "support": 904.0
+          },
+          "spam": {
+            "precision": 0.8832116788321168,
+            "recall": 0.9453125,
+            "f1-score": 0.9132075471698113,
+            "support": 128.0
+          },
+          "accuracy": 0.9777131782945736,
+          "macro avg": {
+            "precision": 0.9376952248909187,
+            "recall": 0.9638066924778761,
+            "f1-score": 0.9502113333403254,
+            "support": 1032.0
+          },
+          "weighted avg": {
+            "precision": 0.9786634727025759,
+            "recall": 0.9777131782945736,
+            "f1-score": 0.9780358857321072,
+            "support": 1032.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            888,
+            16
+          ],
+          [
+            7,
+            121
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "ham",
+          "spam"
+        ],
+        "roc_auc": 0.9959
+      }
+    },
+    "LinearSVC": {
+      "hyperparameters": {
+        "class_weight": "balanced",
+        "random_state": 42,
+        "max_iter": 10000
+      },
+      "metrics": {
+        "accuracy": 0.9845,
+        "precision_positive": 0.9375,
+        "recall_positive": 0.9375,
+        "f1_positive": 0.9375,
+        "precision_macro": 0.9643,
+        "recall_macro": 0.9643,
+        "f1_macro": 0.9643,
+        "classification_report": {
+          "ham": {
+            "precision": 0.9911504424778761,
+            "recall": 0.9911504424778761,
+            "f1-score": 0.9911504424778761,
+            "support": 904.0
+          },
+          "spam": {
+            "precision": 0.9375,
+            "recall": 0.9375,
+            "f1-score": 0.9375,
+            "support": 128.0
+          },
+          "accuracy": 0.9844961240310077,
+          "macro avg": {
+            "precision": 0.964325221238938,
+            "recall": 0.964325221238938,
+            "f1-score": 0.964325221238938,
+            "support": 1032.0
+          },
+          "weighted avg": {
+            "precision": 0.9844961240310077,
+            "recall": 0.9844961240310077,
+            "f1-score": 0.9844961240310077,
+            "support": 1032.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            896,
+            8
+          ],
+          [
+            8,
+            120
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "ham",
+          "spam"
+        ],
+        "roc_auc": 0.9942
+      }
+    }
+  },
+  "best_model": {
+    "algorithm": "LinearSVC",
+    "metrics": {
+      "accuracy": 0.9845,
+      "precision_positive": 0.9375,
+      "recall_positive": 0.9375,
+      "f1_positive": 0.9375,
+      "precision_macro": 0.9643,
+      "recall_macro": 0.9643,
+      "f1_macro": 0.9643,
+      "classification_report": {
+        "ham": {
+          "precision": 0.9911504424778761,
+          "recall": 0.9911504424778761,
+          "f1-score": 0.9911504424778761,
+          "support": 904.0
+        },
+        "spam": {
+          "precision": 0.9375,
+          "recall": 0.9375,
+          "f1-score": 0.9375,
+          "support": 128.0
+        },
+        "accuracy": 0.9844961240310077,
+        "macro avg": {
+          "precision": 0.964325221238938,
+          "recall": 0.964325221238938,
+          "f1-score": 0.964325221238938,
+          "support": 1032.0
+        },
+        "weighted avg": {
+          "precision": 0.9844961240310077,
+          "recall": 0.9844961240310077,
+          "f1-score": 0.9844961240310077,
+          "support": 1032.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          896,
+          8
+        ],
+        [
+          8,
+          120
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "ham",
+        "spam"
+      ],
+      "roc_auc": 0.9942
+    }
+  },
+  "selection_metric": "F1 of positive class ('spam')",
+  "limitation_note": "The SMS dataset is the general SMS Spam Collection: the 'spam' class means unwanted/spam messages, NOT necessarily phishing. This model is a spam/suspicious-SMS detector, not a validated phishing detector. The class imbalance (spam is the minority class) is handled with balanced class weighting; recall on spam is the primary selection metric."
+}

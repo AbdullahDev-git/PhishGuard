@@ -1,0 +1,259 @@
+{
+  "generated_at": "2026-12-17T05:34:35.694389+00:00",
+  "modality": "email",
+  "dataset": "clean_email.csv",
+  "records": 17521,
+  "class_distribution": {
+    "Phishing Email": 6543,
+    "Safe Email": 10978
+  },
+  "split": {
+    "test_size": 0.2,
+    "random_seed": 42,
+    "stratified": true,
+    "train": 14016,
+    "test": 3505
+  },
+  "vectorizer": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "max_features": 30000,
+    "min_df": 2,
+    "sublinear_tf": true,
+    "lowercase": true
+  },
+  "candidates": {
+    "MultinomialNB": {
+      "hyperparameters": {
+        "alpha": 1.0,
+        "class_weighting": "balanced sample weights"
+      },
+      "metrics": {
+        "accuracy": 0.9812,
+        "precision_positive": 0.9705,
+        "recall_positive": 0.9794,
+        "f1_positive": 0.9749,
+        "precision_macro": 0.9791,
+        "recall_macro": 0.9808,
+        "f1_macro": 0.9799,
+        "classification_report": {
+          "Phishing Email": {
+            "precision": 0.9704769114307343,
+            "recall": 0.9793735676088617,
+            "f1-score": 0.9749049429657795,
+            "support": 1309.0
+          },
+          "Safe Email": {
+            "precision": 0.9876373626373627,
+            "recall": 0.98224043715847,
+            "f1-score": 0.9849315068493151,
+            "support": 2196.0
+          },
+          "accuracy": 0.981169757489301,
+          "macro avg": {
+            "precision": 0.9790571370340485,
+            "recall": 0.9808070023836659,
+            "f1-score": 0.9799182249075473,
+            "support": 3505.0
+          },
+          "weighted avg": {
+            "precision": 0.9812285093907217,
+            "recall": 0.981169757489301,
+            "f1-score": 0.9811869213647079,
+            "support": 3505.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            1282,
+            27
+          ],
+          [
+            39,
+            2157
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "Phishing Email",
+          "Safe Email"
+        ],
+        "roc_auc": 0.9977
+      }
+    },
+    "LogisticRegression": {
+      "hyperparameters": {
+        "max_iter": 1000,
+        "solver": "liblinear",
+        "class_weight": "balanced",
+        "random_state": 42
+      },
+      "metrics": {
+        "accuracy": 0.9852,
+        "precision_positive": 0.9743,
+        "recall_positive": 0.9862,
+        "f1_positive": 0.9803,
+        "precision_macro": 0.983,
+        "recall_macro": 0.9854,
+        "f1_macro": 0.9842,
+        "classification_report": {
+          "Phishing Email": {
+            "precision": 0.9743396226415094,
+            "recall": 0.9862490450725745,
+            "f1-score": 0.9802581624905087,
+            "support": 1309.0
+          },
+          "Safe Email": {
+            "precision": 0.9917431192660551,
+            "recall": 0.9845173041894353,
+            "f1-score": 0.9881170018281535,
+            "support": 2196.0
+          },
+          "accuracy": 0.9851640513552068,
+          "macro avg": {
+            "precision": 0.9830413709537822,
+            "recall": 0.9853831746310049,
+            "f1-score": 0.9841875821593311,
+            "support": 3505.0
+          },
+          "weighted avg": {
+            "precision": 0.9852434967035643,
+            "recall": 0.9851640513552068,
+            "f1-score": 0.9851819887916408,
+            "support": 3505.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            1291,
+            18
+          ],
+          [
+            34,
+            2162
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "Phishing Email",
+          "Safe Email"
+        ],
+        "roc_auc": 0.9987
+      }
+    },
+    "LinearSVC": {
+      "hyperparameters": {
+        "class_weight": "balanced",
+        "random_state": 42,
+        "max_iter": 10000
+      },
+      "metrics": {
+        "accuracy": 0.9883,
+        "precision_positive": 0.9796,
+        "recall_positive": 0.9893,
+        "f1_positive": 0.9844,
+        "precision_macro": 0.9866,
+        "recall_macro": 0.9885,
+        "f1_macro": 0.9875,
+        "classification_report": {
+          "Phishing Email": {
+            "precision": 0.9795763993948563,
+            "recall": 0.9893048128342246,
+            "f1-score": 0.984416571645762,
+            "support": 1309.0
+          },
+          "Safe Email": {
+            "precision": 0.9935868071461291,
+            "recall": 0.9877049180327869,
+            "f1-score": 0.9906371317652432,
+            "support": 2196.0
+          },
+          "accuracy": 0.9883024251069901,
+          "macro avg": {
+            "precision": 0.9865816032704927,
+            "recall": 0.9885048654335058,
+            "f1-score": 0.9875268517055026,
+            "support": 3505.0
+          },
+          "weighted avg": {
+            "precision": 0.9883543895294625,
+            "recall": 0.9883024251069901,
+            "f1-score": 0.9883139610957993,
+            "support": 3505.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            1295,
+            14
+          ],
+          [
+            27,
+            2169
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "Phishing Email",
+          "Safe Email"
+        ],
+        "roc_auc": 0.9992
+      }
+    }
+  },
+  "best_model": {
+    "algorithm": "LinearSVC",
+    "metrics": {
+      "accuracy": 0.9883,
+      "precision_positive": 0.9796,
+      "recall_positive": 0.9893,
+      "f1_positive": 0.9844,
+      "precision_macro": 0.9866,
+      "recall_macro": 0.9885,
+      "f1_macro": 0.9875,
+      "classification_report": {
+        "Phishing Email": {
+          "precision": 0.9795763993948563,
+          "recall": 0.9893048128342246,
+          "f1-score": 0.984416571645762,
+          "support": 1309.0
+        },
+        "Safe Email": {
+          "precision": 0.9935868071461291,
+          "recall": 0.9877049180327869,
+          "f1-score": 0.9906371317652432,
+          "support": 2196.0
+        },
+        "accuracy": 0.9883024251069901,
+        "macro avg": {
+          "precision": 0.9865816032704927,
+          "recall": 0.9885048654335058,
+          "f1-score": 0.9875268517055026,
+          "support": 3505.0
+        },
+        "weighted avg": {
+          "precision": 0.9883543895294625,
+          "recall": 0.9883024251069901,
+          "f1-score": 0.9883139610957993,
+          "support": 3505.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          1295,
+          14
+        ],
+        [
+          27,
+          2169
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "Phishing Email",
+        "Safe Email"
+      ],
+      "roc_auc": 0.9992
+    }
+  },
+  "selection_metric": "F1 of positive class ('Phishing Email')",
+  "limitation_note": "Labels come from the source dataset's 'Safe Email'/'Phishing Email' annotation; performance reflects that annotation, not a live threat feed."
+}

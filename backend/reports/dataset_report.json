@@ -1,0 +1,115 @@
+{
+  "generated_at": "2026-12-17T05:26:40.262946+00:00",
+  "raw": {
+    "email": {
+      "file": "data\\raw\\phishing_email_dataset.csv",
+      "columns": [
+        "Unnamed: 0",
+        "Email Text",
+        "Email Type"
+      ],
+      "total_records": 18650,
+      "label_distribution": {
+        "Safe Email": 11322,
+        "Phishing Email": 7328
+      },
+      "empty_or_placeholder_records": 552,
+      "records_with_invalid_label": 0,
+      "unique_texts": 17521,
+      "duplicate_records": 577,
+      "conflicting_label_groups": 0
+    },
+    "sms": {
+      "file": "data\\raw\\SMSSpamCollection.txt",
+      "columns": [
+        "label",
+        "message"
+      ],
+      "total_records": 5572,
+      "malformed_rows_skipped": 0,
+      "label_distribution": {
+        "ham": 4825,
+        "spam": 747
+      },
+      "empty_records": 0,
+      "unique_texts": 5158,
+      "conflicting_label_groups": 0
+    }
+  },
+  "cleaning": {
+    "email": {
+      "removed_records": 1129,
+      "rules": [
+        "drop empty / placeholder ('empty') messages",
+        "drop messages with labels outside {Safe Email, Phishing Email}",
+        "drop messages with conflicting labels",
+        "deduplicate exact text (first occurrence order preserved)"
+      ]
+    },
+    "sms": {
+      "removed_records": 414,
+      "rules": [
+        "drop malformed rows (fewer than 2 tab-separated columns)",
+        "drop empty messages and labels outside {ham, spam}",
+        "drop messages with conflicting labels",
+        "deduplicate exact text"
+      ]
+    }
+  },
+  "cleaned": {
+    "email": {
+      "file": "data\\processed\\clean_email.csv",
+      "columns": [
+        "text",
+        "label"
+      ],
+      "total_records": 17521,
+      "label_distribution": {
+        "Safe Email": 10978,
+        "Phishing Email": 6543
+      },
+      "class_ratio": {
+        "Safe Email": 0.6266,
+        "Phishing Email": 0.3734
+      },
+      "empty_records": 0,
+      "unique_texts": 17521,
+      "duplicate_records": 0,
+      "conflicting_label_groups": 0,
+      "invalid_labels": {},
+      "valid": true
+    },
+    "sms": {
+      "file": "data\\processed\\clean_sms.csv",
+      "columns": [
+        "text",
+        "label"
+      ],
+      "total_records": 5158,
+      "label_distribution": {
+        "ham": 4516,
+        "spam": 642
+      },
+      "class_ratio": {
+        "ham": 0.8755,
+        "spam": 0.1245
+      },
+      "empty_records": 0,
+      "unique_texts": 5158,
+      "duplicate_records": 0,
+      "conflicting_label_groups": 0,
+      "invalid_labels": {},
+      "valid": true
+    }
+  },
+  "verification": {
+    "email_clean_valid": true,
+    "sms_clean_valid": true,
+    "email_counts_consistent": true,
+    "sms_counts_consistent": true
+  },
+  "notes": [
+    "Raw files are opened read-only and never modified.",
+    "SMS 'spam' class is general spam, not guaranteed phishing."
+  ]
+}

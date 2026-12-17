@@ -1,0 +1,26 @@
+# Virtual environment
+venv/
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment variables (.env.example is a template and SHOULD be committed;
+# the root .gitignore pattern ".env.*" would otherwise exclude it)
+.env
+!.env.example
+
+# SQLite database (contains prediction history)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Model artifacts are ignored repo-wide via the root .gitignore (*.joblib)
+# Reports contain generated results referenced by README.md — committed
+# intentionally so evaluation results are visible in the repository.
+
+# Pytest / tooling caches
+.pytest_cache/
+.coverage
