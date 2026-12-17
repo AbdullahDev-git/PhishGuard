@@ -97,6 +97,11 @@ class IndicatorOut(BaseModel):
     category: str = Field(..., description="Indicator category key, e.g. 'urgency'")
     label: str = Field(..., description="Human-readable indicator name")
     detail: str = Field(..., description="What pattern was actually matched")
+    matched: list[str] = Field(
+        default_factory=list,
+        description="Exact text excerpts that triggered the indicator "
+                    "(used by the UI to highlight suspicious phrases)",
+    )
 
 
 class PredictionOut(BaseModel):

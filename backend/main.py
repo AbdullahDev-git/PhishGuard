@@ -16,7 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 import config
-from api.routes import analyze, health, history, statistics
+from api.routes import analyze, health, history, models, statistics
 from database.connection import init_db
 from services.model_loader import ModelNotAvailableError, model_status
 
@@ -115,3 +115,4 @@ app.include_router(health.router)
 app.include_router(analyze.router)
 app.include_router(history.router)
 app.include_router(statistics.router)
+app.include_router(models.router)

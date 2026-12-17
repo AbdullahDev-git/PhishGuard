@@ -186,10 +186,13 @@ def analyze(text: str, message_type: str) -> list[dict]:
     # Rule-based categories ---------------------------------------------------
     for category, label, patterns in _COMPILED_RULES:
         matched_details = []
+        matched_texts = []
         for regex, detail in patterns:
-            if regex.search(text):
+            m = regex.search(text)
+            if m:
                 matched_details.append(detail)
-            if len(matched_details) >= 2:
+                matched_texts.append(m.group(0))
+            if len(matched_texts) >= 3:
                 break
         if matched_details:
             indicators.append(
@@ -197,18 +200,22 @@ def analyze(text: str, message_type: str) -> list[dict]:
                     "category": category,
                     "label": label,
                     "detail": "Matched: " + "; ".join(matched_details),
+                    "matched": matched_texts[:3],
                 }
             )
 
     # URL traits (text analysis only — URLs are never visited) ----------------
     traits = _url_traits(text)
     if traits:
+        found_urls = list(dict.fromkeys(
+            u.rstrip(".,;:!") for u in _URL_RE.findall(text)
+        ))
         indicators.append(
             {
                 "category": "suspicious_url",
                 "label": "Suspicious URL pattern(s) in text",
-                "detail": "Matched: " + "; ".join(traits[:3])
-                          + (" (URL not visited)" if len(traits) else ""),
+                "detail": "Matched: " + "; ".join(traits[:3]) + " (URL not visited)",
+                "matched": found_urls[:3],
             }
         )
 
@@ -220,6 +227,7 @@ def analyze(text: str, message_type: str) -> list[dict]:
                 "category": "excessive_capitalization",
                 "label": "Excessive use of capital letters",
                 "detail": f"Matched: {len(letters)} uppercase letters in a {len(text)}-character message",
+                "matched": [],
             }
         )
 

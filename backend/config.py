@@ -55,12 +55,14 @@ API_DESCRIPTION = (
     "ML predictions are statistical estimates, not guarantees of safety."
 )
 
-# Comma-separated list of allowed origins, e.g. "http://localhost:3000,http://127.0.0.1:3000"
+# Comma-separated list of allowed origins (frontend dev/preview servers)
 CORS_ORIGINS = [
     origin.strip()
     for origin in os.environ.get(
         "PHISHGUARD_CORS_ORIGINS",
-        "http://localhost:3000,http://127.0.0.1:3000",
+        "http://localhost:3000,http://127.0.0.1:3000,"
+        "http://localhost:5173,http://127.0.0.1:5173,"
+        "http://localhost:4173,http://127.0.0.1:4173",
     ).split(",")
     if origin.strip()
 ]

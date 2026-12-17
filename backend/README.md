@@ -59,10 +59,11 @@ backend/
 │   ├── health.py            # GET / , GET /health
 │   ├── analyze.py           # POST /api/v1/analyze/{email,sms,batch}
 │   ├── history.py           # GET/DELETE /api/v1/history[/{id}]
-│   └── statistics.py        # GET /api/v1/statistics
+│   ├── statistics.py        # GET /api/v1/statistics
+│   └── models.py            # GET /api/v1/models (trained metadata + measured metrics)
 │
 ├── reports/                 # dataset_report.json/md, training_report_email/sms.json
-└── tests/                   # 34 pytest tests (isolated temp DB)
+└── tests/                   # 37 pytest tests (isolated temp DB)
 ```
 
 **Design principles**
@@ -253,7 +254,7 @@ python -m pytest
 python -m pytest -v        # verbose, per-test list
 ```
 
-**Current result: 34 passed, 0 failed** (Python 3.14.6, pytest 9.2.0).
+**Current result: 37 passed, 0 failed** (Python 3.14.6, pytest 9.2.0).
 Tests use an isolated temporary SQLite database and never touch real data.
 
 ---
@@ -271,6 +272,7 @@ Tests use an isolated temporary SQLite database and never touch real data.
 | GET | `/api/v1/history/{prediction_id}` | One record's details |
 | DELETE | `/api/v1/history/{prediction_id}` | Delete one record (404 if absent) |
 | GET | `/api/v1/statistics` | Totals, per-type counts, safe/suspicious, risk distribution, recent activity |
+| GET | `/api/v1/models` | Per-model training metadata and **measured** evaluation metrics (read from `models/metadata/*.json` — nothing hardcoded) |
 
 ### Validation rules
 
@@ -304,8 +306,8 @@ Low    : otherwise
   "confidence": 0.7161,
   "explanation": "The email model classified this message as 'Phishing Email' with a confidence score of 0.72. ...",
   "indicators": [
-    {"category": "urgency", "label": "Urgent or time-pressure language", "detail": "Matched: word 'urgent'; explicit deadline"},
-    {"category": "credential_request", "label": "Request for passwords or sensitive information", "detail": "Matched: asks about passwords"}
+    {"category": "urgency", "label": "Urgent or time-pressure language", "detail": "Matched: word 'urgent'; explicit deadline", "matched": ["URGENT", "within 24 hours"]},
+    {"category": "credential_request", "label": "Request for passwords or sensitive information", "detail": "Matched: asks about passwords", "matched": ["password"]}
   ],
   "indicator_count": 2,
   "processed_at": "2026-12-17T05:43:14.548139+00:00"
@@ -352,7 +354,8 @@ Invoke-RestMethod -Uri 'http://127.0.0.1:8000/api/v1/statistics'
 ## 12. Security & reliability measures
 
 - Environment-based configuration, no hardcoded secrets (`.env.example` provided).
-- Configurable CORS (defaults to `localhost:3000` for the frontend dev server).
+- Configurable CORS (defaults allow the Vite dev/preview servers on
+  `localhost:3000`, `5173` and `4173`; override with `PHISHGUARD_CORS_ORIGINS`).
 - Request body size cap (1 MB) and per-message length limits.
 - Rule-based URL analysis is **pure text inspection — URLs are never fetched or opened**.
 - No external paid APIs; detection works fully offline.
@@ -361,7 +364,37 @@ Invoke-RestMethod -Uri 'http://127.0.0.1:8000/api/v1/statistics'
 
 ---
 
-## 13. Known limitations
+## 13. Frontend (React + Vite)
+
+The repository also contains a complete two-part web interface in `frontend/`:
+
+- **`/` — public marketing site:** hero ("DON'T TRUST. VERIFY."), product
+  preview, threat overview, 01–05 pipeline, features, machine-learning section
+  (metrics fetched live from `GET /api/v1/models`), CTA and footer.
+- **`/app` — the application:** Overview command center, Message Scanner
+  (the signature screen), Detection History, Model Intelligence and
+  Project Information.
+
+Design: Obsidian `#111318` / Graphite `#1C2028` / Acid Lime `#C8F169`,
+Inter + JetBrains Mono, custom CSS design system — no UI or chart frameworks.
+
+```powershell
+# Terminal 1 — backend (from backend/)
+python -m uvicorn main:app --reload
+
+# Terminal 2 — frontend (from frontend/)
+npm install        # first time only
+npm run dev        # http://localhost:5173
+npm run build      # production build -> frontend/dist
+```
+
+The frontend talks to the API at `http://127.0.0.1:8000` (override with
+`VITE_API_URL`). Message previews shown in Detection History are kept in
+**browser localStorage only** — the backend stores metadata, never text.
+
+---
+
+## 14. Known limitations
 
 1. **SMS ≠ phishing:** the SMS model detects general spam from the SMS Spam Collection;
    it is not a validated phishing detector (documented in code, metadata, and API docs).

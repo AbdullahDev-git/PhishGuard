@@ -1,0 +1,54 @@
+/* ============================================================
+   PhishGuard Design Tokens
+   Obsidian / Graphite / Acid Lime — a precision security brand.
+   ============================================================ */
+
+:root {
+  /* Surfaces */
+  --bg: #111318;
+  --surface: #1c2028;
+  --surface-2: #242934;
+  --surface-3: #2b3140;
+
+  /* Brand */
+  --accent: #c8f169;
+  --accent-strong: #d7ff7e;
+  --accent-dim: rgba(200, 241, 105, 0.12);
+  --accent-line: rgba(200, 241, 105, 0.35);
+
+  /* Type */
+  --ivory: #e9e8e2;
+  --ivory-soft: rgba(233, 232, 226, 0.72);
+  --muted: #9297a1;
+  --muted-dim: rgba(146, 151, 161, 0.62);
+
+  /* Signal */
+  --danger: #f07878;
+  --danger-dim: rgba(240, 120, 120, 0.12);
+  --warning: #e9b86e;
+  --warning-dim: rgba(233, 184, 110, 0.12);
+  --success: #93d9a4;
+  --success-dim: rgba(147, 217, 164, 0.12);
+
+  /* Lines */
+  --line: rgba(233, 232, 226, 0.08);
+  --line-strong: rgba(233, 232, 226, 0.16);
+  --line-accent: rgba(200, 241, 105, 0.28);
+
+  /* Typography */
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+  /* Metrics */
+  --sidebar-w: 236px;
+  --container: 1200px;
+  --radius: 10px;
+  --radius-sm: 6px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --speed: 180ms;
+
+  /* Texture */
+  --grid-line: rgba(233, 232, 226, 0.045);
+}
