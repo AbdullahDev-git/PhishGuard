@@ -9,7 +9,7 @@ pip install -r backend/requirements.txt
 echo "=== [2/3] Frontend build (Vite -> frontend/dist) ==="
 (cd frontend && npm ci && npm run build)
 
-echo "=== [3/3] Model artifacts (from GitHub Release models-v1) ==="
+echo "=== [3/3] Model artifacts (from GitHub Release model-v1) ==="
 python scripts/fetch_models.py
 
 echo "Build complete."

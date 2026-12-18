@@ -1,7 +1,7 @@
 """Fetch the trained model artifacts needed at runtime.
 
 The *.joblib files are git-ignored (binaries, ~1.9 MB total), so cloud builds
-download them from the GitHub Release tagged ``models-v1`` instead of cloning
+download them from the GitHub Release tagged ``model-v1`` instead of cloning
 them. Files that already exist are skipped, so this is a no-op on dev machines.
 
 Accepted release-asset layouts (auto-detected):
@@ -27,7 +27,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 REPO = "AbdullahDev-git/PhishGuard"
-RELEASE_TAG = "models-v1"
+RELEASE_TAG = "model-v1"
 API_URL = f"https://api.github.com/repos/{REPO}/releases/tags/{RELEASE_TAG}"
 
 # final path on disk -> required file name inside the release

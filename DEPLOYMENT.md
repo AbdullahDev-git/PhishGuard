@@ -17,7 +17,7 @@
 | `GET /` content negotiation | `backend/api/routes/health.py` | Browsers (`Accept: text/html`) get the landing page; API clients, tests, curl and Render's health check (`Accept: */*`) still get the JSON API info. |
 | Same-origin API base in production builds | `frontend/src/lib/api.js` | Dev keeps `http://127.0.0.1:8000`; production uses `window.location.origin`. `VITE_API_URL` still overrides both. |
 | `DIST_DIR` path setting | `backend/config.py` | Points at `frontend/dist` (env-independent, resolved from `__file__`). |
-| Model download at build time | `scripts/fetch_models.py` | Pulls the two git-ignored `.joblib` files from the GitHub Release `models-v1` — accepts **either** direct `.joblib` assets **or any `.zip` containing them** (auto-detected). Skips if present; fails the build with instructions if missing. |
+| Model download at build time | `scripts/fetch_models.py` | Pulls the two git-ignored `.joblib` files from the GitHub Release `model-v1` — accepts **either** direct `.joblib` assets **or any `.zip` containing them** (auto-detected). Skips if present; fails the build with instructions if missing. |
 | Build pipeline | `scripts/render_build.sh`, `render.yaml`, `.gitattributes` | pip install → `npm ci && npm run build` → fetch models; Blueprint config with health check `/health` and `PYTHON_VERSION=3.14.6`. |
 
 **Verified locally before push:** 37/37 pytest · 122/122 live E2E · clean Vite build
@@ -44,7 +44,7 @@ downloads them from a release tag. GitHub's release-notes box rejects `.joblib`,
                     -DestinationPath models-v1.zip -Force
    ```
 2. Open <https://github.com/AbdullahDev-git/PhishGuard/releases> → **Draft a new release**.
-3. **Choose a tag:** type `models-v1` → *Create new tag: models-v1 on publish*.
+3. **Choose a tag:** pick the existing **`model-v1`** from the dropdown (do NOT create `models-v1`).
 4. **Target:** `master`. **Release title:** anything (e.g. `Model artifacts v1`).
 5. Scroll to the **bottom** dashed box — *"Attach binaries by dropping them here"*
    (**not** the description text box, which only accepts images/PDF) — and drop in
@@ -56,7 +56,7 @@ downloads them from a release tag. GitHub's release-notes box rejects `.joblib`,
 > layout you used, and the zip may nest the files in a subfolder or use any zip name.
 >
 > The repo is public, so the build downloads assets unauthenticated.
-> If you retrain the models later, upload new assets to a `models-v2` tag and update
+> If you retrain the models later, upload new assets to a `model-v2` tag and update
 > `RELEASE_TAG` in `scripts/fetch_models.py`.
 
 ## Step 2 — Create the Render service
@@ -75,7 +75,7 @@ downloads them from a release tag. GitHub's release-notes box rejects `.joblib`,
    ```text
    === [1/3] Python dependencies ===
    === [2/3] Frontend build (Vite -> frontend/dist) ===
-   === [3/3] Model artifacts (from GitHub Release models-v1) ===
+   === [3/3] Model artifacts (from GitHub Release model-v1) ===
      saved backend/models/email_model.joblib (1,405,314 bytes)
      saved backend/models/sms_model.joblib (462,055 bytes)
    Build complete.
@@ -101,7 +101,7 @@ Open the URL in a browser (you should see the landing page), then check:
 
 | Symptom | Fix |
 |---|---|
-| Build fails at `[3/3]` with *"could not fetch the model artifacts"* | The GitHub Release from Step 1 is missing, still a **draft**, or has neither a matching `.joblib` nor a `.zip` containing them. Publish `models-v1` with the zip attached, then **Manual Deploy → Clear build cache & deploy**. The build log prints exactly which files it could not find. |
+| Build fails at `[3/3]` with *"could not fetch the model artifacts"* | The GitHub Release from Step 1 is missing, still a **draft**, has the wrong tag, or has neither a matching `.joblib` nor a `.zip` containing them. Publish tag `model-v1` with the zip attached, then **Manual Deploy → Clear build cache & deploy**. The build log prints exactly which files it could not find. |
 | Build fails installing Python packages | Set env var `PYTHON_VERSION` to `3.14.6` (must be fully qualified). Service default is currently `3.14.10`, which should also work. |
 | Build fails at `npm ci` / vite | Check the Node error in logs; the Python runtime includes Node. Re-run after fixing `frontend/package-lock.json` sync (`npm install` locally, commit the lock). |
 | Site loads but scanning says *"Backend unreachable"* | Deploy succeeded but models are missing → `/health` will show `"available": false`. Fix the release assets and redeploy. |
