@@ -149,3 +149,14 @@ if config.DIST_DIR.is_dir():
 
         # Everything else (/, /app/scanner, unknown) -> SPA entry point
         return FileResponse(config.DIST_DIR / "index.html")
+
+
+# ---------------------------------------------------------------------------
+# Database init at import time (idempotent: CREATE TABLE IF NOT EXISTS).
+# The lifespan hook above does the same; this second call covers serverless
+# platforms (e.g. Vercel) that may not run ASGI lifespan events.
+# ---------------------------------------------------------------------------
+try:
+    init_db()
+except Exception:  # pragma: no cover - never block startup on DB init
+    logger.warning("Database init at import failed", exc_info=True)

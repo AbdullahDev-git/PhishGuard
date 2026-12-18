@@ -8,6 +8,7 @@ Environment variables can override selected settings (see .env.example).
 """
 
 import os
+import tempfile
 from pathlib import Path
 
 
@@ -42,10 +43,16 @@ DIST_DIR = BASE_DIR.parent / "frontend" / "dist"
 EMAIL_METADATA_PATH = MODEL_METADATA_DIR / "email_metadata.json"
 SMS_METADATA_PATH = MODEL_METADATA_DIR / "sms_metadata.json"
 
-# Prediction history database
-DATABASE_PATH = Path(
-    os.environ.get("PHISHGUARD_DB_PATH", str(BASE_DIR / "phishguard.db"))
+# Prediction history database.
+# - Overridable via PHISHGUARD_DB_PATH (tests point it at a temp file).
+# - On serverless hosts (Vercel sets VERCEL=1) the code directory is
+#   read-only and ephemeral, so fall back to the writable /tmp directory.
+_DEFAULT_DB_PATH = (
+    Path(tempfile.gettempdir()) / "phishguard.db"
+    if os.environ.get("VERCEL") == "1"
+    else BASE_DIR / "phishguard.db"
 )
+DATABASE_PATH = Path(os.environ.get("PHISHGUARD_DB_PATH", str(_DEFAULT_DB_PATH)))
 
 
 # ---------------------------------------------------------------------------
