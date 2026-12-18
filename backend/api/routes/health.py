@@ -3,7 +3,8 @@
 import logging
 from datetime import datetime, timezone
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Request
+from fastapi.responses import FileResponse
 
 import config
 from database.connection import database_available
@@ -16,7 +17,15 @@ router = APIRouter(tags=["health"])
 
 
 @router.get("/", response_model=ApiInfoOut, summary="Basic API information")
-def get_api_info() -> ApiInfoOut:
+def get_api_info(request: Request):
+    # Single-service deployments (e.g. Render) serve the built React app from
+    # this same process. Browsers navigating to "/" send Accept: text/html and
+    # get the landing page; API clients (Accept: */* or application/json, which
+    # is what tests, curl and monitoring use) still get this JSON document.
+    accept_header = request.headers.get("accept", "")
+    if config.DIST_DIR.is_dir() and "text/html" in accept_header:
+        return FileResponse(config.DIST_DIR / "index.html")
+
     return ApiInfoOut(
         name=config.API_TITLE,
         version=config.API_VERSION,

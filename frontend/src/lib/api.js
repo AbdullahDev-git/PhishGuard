@@ -1,6 +1,13 @@
 /* PhishGuard API client — talks to the FastAPI backend. */
 
-const BASE = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000').replace(/\/+$/, '')
+// Dev (vite): talk to the local uvicorn on :8000.
+// Production build: same origin — the backend serves this bundle itself
+// (single-service deploys such as Render), so no CORS and no hardcoded host.
+// VITE_API_URL overrides both when the API lives elsewhere.
+const BASE = (
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV ? 'http://127.0.0.1:8000' : window.location.origin)
+).replace(/\/+$/, '')
 
 export class ApiError extends Error {
   constructor(message, status) {

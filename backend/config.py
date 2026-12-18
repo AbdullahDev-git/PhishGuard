@@ -35,6 +35,10 @@ CLEAN_SMS_CSV = PROCESSED_DATA_DIR / "clean_sms.csv"
 # Model artifacts (one joblib per modality, plus JSON metadata sidecar)
 EMAIL_MODEL_PATH = MODELS_DIR / "email_model.joblib"
 SMS_MODEL_PATH = MODELS_DIR / "sms_model.joblib"
+
+# Built frontend (served by this API in single-service deployments, e.g. Render).
+# Lives outside backend/ so the normal local split (uvicorn + vite dev) is unchanged.
+DIST_DIR = BASE_DIR.parent / "frontend" / "dist"
 EMAIL_METADATA_PATH = MODEL_METADATA_DIR / "email_metadata.json"
 SMS_METADATA_PATH = MODEL_METADATA_DIR / "sms_metadata.json"
 
