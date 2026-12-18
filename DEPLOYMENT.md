@@ -17,7 +17,7 @@
 | `GET /` content negotiation | `backend/api/routes/health.py` | Browsers (`Accept: text/html`) get the landing page; API clients, tests, curl and Render's health check (`Accept: */*`) still get the JSON API info. |
 | Same-origin API base in production builds | `frontend/src/lib/api.js` | Dev keeps `http://127.0.0.1:8000`; production uses `window.location.origin`. `VITE_API_URL` still overrides both. |
 | `DIST_DIR` path setting | `backend/config.py` | Points at `frontend/dist` (env-independent, resolved from `__file__`). |
-| Model download at build time | `scripts/fetch_models.py` | Pulls the two git-ignored `.joblib` files from the GitHub Release `models-v1`. Skips if present; fails the build with instructions if missing. |
+| Model download at build time | `scripts/fetch_models.py` | Pulls the two git-ignored `.joblib` files from the GitHub Release `models-v1` — accepts **either** direct `.joblib` assets **or any `.zip` containing them** (auto-detected). Skips if present; fails the build with instructions if missing. |
 | Build pipeline | `scripts/render_build.sh`, `render.yaml`, `.gitattributes` | pip install → `npm ci && npm run build` → fetch models; Blueprint config with health check `/health` and `PYTHON_VERSION=3.14.6`. |
 
 **Verified locally before push:** 37/37 pytest · 122/122 live E2E · clean Vite build
@@ -29,18 +29,33 @@ the production single-service setup · browser/API-client root probes · travers
 ## Step 1 — Publish the model artifacts (GitHub Release)
 
 The two `.joblib` files are git-ignored on purpose (~1.9 MB binaries). The cloud build
-downloads them from a release tag:
+downloads them from a release tag. GitHub's release-notes box rejects `.joblib`, so
+**zip the two files first** — the build script accepts either layout:
 
-1. Open <https://github.com/AbdullahDev-git/PhishGuard/releases> → **Draft a new release**.
-2. **Choose a tag:** type `models-v1` → *Create new tag: models-v1 on publish*.
-3. **Target:** `master`.
-4. **Release title:** `Model artifacts v1` (any text works).
-5. Under **Attach binaries**, drag in **both** files from your machine:
-   - `C:\Users\Admin\Desktop\PhishGuard\backend\models\email_model.joblib` (≈1.4 MB)
-   - `C:\Users\Admin\Desktop\PhishGuard\backend\models\sms_model.joblib` (≈451 KB)
-6. Click **Publish release**.
+**Easiest (zip):**
 
-> The repo is public, so the build downloads these unauthenticated.
+1. Zip the two files into one archive, e.g. `models-v1.zip`, containing:
+   - `email_model.joblib`
+   - `sms_model.joblib`
+   
+   (PowerShell, from the repo root:)
+   ```powershell
+   Compress-Archive -Path backend\models\email_model.joblib, backend\models\sms_model.joblib `
+                    -DestinationPath models-v1.zip -Force
+   ```
+2. Open <https://github.com/AbdullahDev-git/PhishGuard/releases> → **Draft a new release**.
+3. **Choose a tag:** type `models-v1` → *Create new tag: models-v1 on publish*.
+4. **Target:** `master`. **Release title:** anything (e.g. `Model artifacts v1`).
+5. Scroll to the **bottom** dashed box — *"Attach binaries by dropping them here"*
+   (**not** the description text box, which only accepts images/PDF) — and drop in
+   `models-v1.zip`.
+6. **Publish release** (must be published, not saved as draft — the build cannot see drafts).
+
+> Direct `.joblib` assets also work if GitHub allows them in your account (names must be
+> exactly `email_model.joblib` / `sms_model.joblib`); the script auto-detects whichever
+> layout you used, and the zip may nest the files in a subfolder or use any zip name.
+>
+> The repo is public, so the build downloads assets unauthenticated.
 > If you retrain the models later, upload new assets to a `models-v2` tag and update
 > `RELEASE_TAG` in `scripts/fetch_models.py`.
 
@@ -86,7 +101,7 @@ Open the URL in a browser (you should see the landing page), then check:
 
 | Symptom | Fix |
 |---|---|
-| Build fails at `[3/3]` with *"could not fetch the model artifacts"* | The GitHub Release from Step 1 is missing or has a wrong tag/asset name. Publish `models-v1` with exactly `email_model.joblib` + `sms_model.joblib` attached, then **Manual Deploy → Clear build cache & deploy**. |
+| Build fails at `[3/3]` with *"could not fetch the model artifacts"* | The GitHub Release from Step 1 is missing, still a **draft**, or has neither a matching `.joblib` nor a `.zip` containing them. Publish `models-v1` with the zip attached, then **Manual Deploy → Clear build cache & deploy**. The build log prints exactly which files it could not find. |
 | Build fails installing Python packages | Set env var `PYTHON_VERSION` to `3.14.6` (must be fully qualified). Service default is currently `3.14.10`, which should also work. |
 | Build fails at `npm ci` / vite | Check the Node error in logs; the Python runtime includes Node. Re-run after fixing `frontend/package-lock.json` sync (`npm install` locally, commit the lock). |
 | Site loads but scanning says *"Backend unreachable"* | Deploy succeeded but models are missing → `/health` will show `"available": false`. Fix the release assets and redeploy. |
